@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lorenzo Condori | Maison de Parfum</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --copper:#b87333;
+    --copper-light:#e09b5e;
+    --copper-dark:#7a451a;
+    --gold:#c5a059;
+    --gold-light:#f0d6a0;
+    --wood:#1a0f0a;
+    --wood-dark:#0f0704;
+    --burnt:rgba(184,115,51,.12);
+    --black:#050302;
+    --black-soft:#0a0503;
+    --charcoal:#120b07;
+    --cream:#f5ebe0;
+    --cream-soft:#cbbba8;
+    --transition:all .5s cubic-bezier(.23,1,.32,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Cormorant Garamond',serif;
+    background:radial-gradient(ellipse at 20% 0%,var(--wood-dark) 0%,var(--black) 50%),
+               radial-gradient(ellipse at 80% 100%,var(--wood) 0%,var(--black) 60%);
+    background-attachment:fixed;
+    color:var(--cream);
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+  ::-webkit-scrollbar{width:6px;}
+  ::-webkit-scrollbar-track{background:var(--black-soft);}
+  ::-webkit-scrollbar-thumb{background:var(--copper-dark);border-radius:3px;}
+
+  /* Capa de ruido/madera sutil */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:9999;
+    opacity:.5;
+  }
+
+  /* Patrón geométrico árabe */
+  .pattern-bg{
+    position:fixed;
+    inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg width='70' height='70' viewBox='0 0 70 70' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b87333' stroke-width='0.35' stroke-opacity='0.04'%3E%3Cpath d='M35 0v70M0 35h70'/%3E%3Cpath d='M0 0l70 70M70 0L0 70'/%3E%3Ccircle cx='35' cy='35' r='14'/%3E%3Ccircle cx='35' cy='35' r='24'/%3E%3Crect x='26' y='26' width='18' height='18' transform='rotate(45 35 35)'/%3E%3C/g%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:0;
+  }
+
+  header{
+    position:fixed;
+    width:100%;
+    top:0;left:0;
+    z-index:1000;
+    padding:1.5rem 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:linear-gradient(180deg,rgba(5,3,2,.98) 0%,rgba(5,3,2,0) 100%);
+    transition:var(--transition);
+  }
+  header.scrolled{
+    background:rgba(5,3,2,.95);
+    backdrop-filter:blur(14px);
+    padding:1rem 6%;
+    border-bottom:1px solid rgba(184,115,51,.08);
+  }
+  .logo{
+    font-family:'Playfair Display',serif;
+    font-size:1.5rem;
+    font-weight:500;
+    color:var(--gold);
+    letter-spacing:3px;
+    text-transform:uppercase;
+    position:relative;
+    overflow:hidden;
+    display:inline-block;
+    animation:logoBreathe 6s ease-in-out infinite;
+  }
+  /* Movimiento estético en logo: brillo que recorre */
+  .logo::after{
+    content:"";
+    position:absolute;
+    top:0;left:-100%;
+    width:50%;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(240,214,160,.35),transparent);
+    transform:skewX(-25deg);
+    animation:shimmer 5s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes shimmer{
+    0%{left:-120%;}
+    40%{left:-120%;}
+    60%{left:180%;}
+    100%{left:180%;}
+  }
+  @keyframes logoBreathe{
+    0%,100%{letter-spacing:3px;opacity:1;}
+    50%{letter-spacing:3.5px;opacity:.92;}
+  }
+  .logo span{
+    display:block;
+    font-family:'Cormorant Garamond',serif;
+    font-size:.65rem;
+    color:var(--cream-soft);
+    text-transform:uppercase;
+    letter-spacing:4px;
+    text-align:center;
+    margin-top:-4px;
+    font-weight:400;
+    animation:none;
+  }
+  .logo span::after{content:none;}
+
+  /* Menú hamburguesa */
+  .menu-toggle{
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    gap:5px;
+    width:30px;
+    height:24px;
+    background:transparent;
+    border:none;
+    cursor:pointer;
+    z-index:1100;
+  }
+  .menu-toggle span{
+    display:block;
+    width:100%;
+    height:1.5px;
+    background:var(--copper-light);
+    transition:var(--transition);
+    border-radius:1px;
+  }
+  .menu-toggle.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+  .menu-toggle.active span:nth-child(2){opacity:0;}
+  .menu-toggle.active span:nth-child(3){transform:rotate(-45deg) translate(6px,-6px);}
+
+  nav a{
+    color:var(--cream);
+    text-decoration:none;
+    margin-left:2.5rem;
+    font-size:.95rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    position:relative;
+    transition:var(--transition);
+    font-weight:400;
+  }
+  nav a::after{
+    content:"";
+    position:absolute;
+    width:0;height:1px;
+    bottom:-6px;left:50%;
+    background:var(--copper-light);
+    transition:var(--transition);
+    transform:translateX(-50%);
+  }
+  nav a:hover{color:var(--copper-light);}
+  nav a:hover::after{width:100%;}
+
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:2rem;
+    overflow:hidden;
+    background:radial-gradient(ellipse at center,rgba(184,115,51,.1) 0%,transparent 65%);
+  }
+  .hero-glow{
+    position:absolute;
+    width:700px;height:700px;
+    background:radial-gradient(circle,rgba(184,115,51,.14) 0%,transparent 70%);
+    border-radius:50%;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    animation:pulseGlow 7s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes pulseGlow{
+    0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.55;}
+    50%{transform:translate(-50%,-50%) scale(1.2);opacity:.85;}
+  }
+
+  /* Marco decorativo en esquinas */
+  .hero-frame{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+  }
+  .corner{
+    position:absolute;
+    width:150px;height:150px;
+    opacity:.5;
+  }
+  .corner svg{width:100%;height:100%;overflow:visible;}
+  .corner path{
+    fill:none;
+    stroke:var(--copper);
+    stroke-width:.8;
+    stroke-linecap:round;
+  }
+  .corner.top-left{top:30px;left:30px;}
+  .corner.top-right{top:30px;right:30px;transform:rotate(90deg);}
+  .corner.bottom-right{bottom:30px;right:30px;transform:rotate(180deg);}
+  .corner.bottom-left{bottom:30px;left:30px;transform:rotate(270deg);}
+
+  /* Partículas */
+  .particles{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+  }
+  .particle{
+    position:absolute;
+    width:2px;height:2px;
+    background:var(--copper-light);
+    border-radius:50%;
+    opacity:0;
+    animation:floatUp 12s linear infinite;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(100vh) scale(0);opacity:0;}
+    10%{opacity:.5;}
+    90%{opacity:.5;}
+    100%{transform:translateY(-10vh) scale(1);opacity:0;}
+  }
+
+  .hero-content{position:relative;z-index:2;max-width:850px;}
+  .hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(3rem,7vw,6rem);
+    font-weight:500;
+    letter-spacing:8px;
+    text-transform:uppercase;
+    margin-bottom:.8rem;
+    line-height:1;
+    background:linear-gradient(100deg,var(--copper) 0%,var(--gold-light) 20%,#fff 40%,var(--gold-light) 60%,var(--copper) 100%);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    background-size:200% auto;
+    animation:textShine 6s linear infinite;
+  }
+  @keyframes textShine{
+    0%{background-position:200% center;}
+    100%{background-position:-200% center;}
+  }
+  .hero h2{
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(1.8rem,4vw,3.2rem);
+    color:var(--cream-soft);
+    font-weight:400;
+    margin-bottom:2rem;
+    letter-spacing:1px;
+  }
+  .hero p{
+    font-size:clamp(1.1rem,1.6vw,1.35rem);
+    color:var(--cream-soft);
+    max-width:550px;
+    margin:0 auto 2.5rem;
+    font-weight:300;
+    line-height:1.7;
+  }
+  .btn-main{
+    display:inline-block;
+    padding:1rem 2.8rem;
+    border:1px solid var(--copper);
+    color:var(--copper-light);
+    font-family:'Playfair Display',serif;
+    font-size:.85rem;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    text-decoration:none;
+    position:relative;
+    overflow:hidden;
+    transition:var(--transition);
+    background:transparent;
+    cursor:pointer;
+  }
+  .btn-main::before{
+    content:"";
+    position:absolute;
+    top:0;left:-100%;
+    width:100%;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(184,115,51,.25),transparent);
+    transition:var(--transition);
+  }
+  .btn-main:hover{
+    color:var(--black);
+    background:var(--copper);
+    box-shadow:0 0 30px rgba(184,115,51,.35);
+    letter-spacing:4px;
+    border-color:var(--copper-light);
+  }
+  .btn-main:hover::before{left:100%;}
+
+  .section{
+    padding:8rem 6% 5rem;
+    position:relative;
+    z-index:1;
+  }
+  .section-title{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2rem,4vw,3rem);
+    text-align:center;
+    margin-bottom:.6rem;
+    font-weight:500;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    background:linear-gradient(100deg,var(--copper) 0%,var(--gold-light) 25%,#fff 45%,var(--gold-light) 65%,var(--copper) 100%);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    background-size:200% auto;
+    animation:textShine 6s linear infinite;
+  }
+  .section-title::after{
+    content:"";
+    display:block;
+    width:40px;height:1px;
+    background:var(--copper);
+    margin:1.2rem auto 0;
+    opacity:.5;
+  }
+  .section-subtitle{
+    text-align:center;
+    font-style:italic;
+    color:var(--cream-soft);
+    margin-bottom:4rem;
+    font-size:1.15rem;
+    font-weight:300;
+    letter-spacing:1px;
+  }
+
+  .about-content{
+    max-width:800px;
+    margin:0 auto;
+    text-align:center;
+    font-size:1.2rem;
+    line-height:2;
+    color:var(--cream-soft);
+    font-weight:300;
+  }
+  .about-content strong{
+    color:var(--copper-light);
+    font-weight:500;
+    font-style:italic;
+  }
+  .about-signature{
+    font-family:'Great Vibes',cursive;
+    font-size:2.8rem;
+    color:var(--copper);
+    margin-top:2rem;
+    opacity:.9;
+  }
+
+  /* Detalle de madera en sección */
+  .wood-divider{
+    width:120px;height:3px;
+    background:linear-gradient(90deg,transparent,var(--copper-dark),var(--copper),var(--copper-dark),transparent);
+    margin:2rem auto;
+    border-radius:2px;
+    opacity:.6;
+  }
+
+  .perfumes-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:3rem;
+    max-width:1200px;
+    margin:0 auto;
+  }
+  .perfume-card{
+    background:linear-gradient(180deg,var(--charcoal) 0%,var(--wood-dark) 100%);
+    border:1px solid rgba(184,115,51,.12);
+    overflow:hidden;
+    position:relative;
+    transition:var(--transition);
+    display:flex;
+    flex-direction:column;
+  }
+  .perfume-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border:1px solid transparent;
+    transition:border .5s;
+    pointer-events:none;
+    z-index:2;
+  }
+  .perfume-card:hover{
+    transform:translateY(-10px);
+    border-color:rgba(184,115,51,.4);
+    box-shadow:0 25px 50px rgba(0,0,0,.45),0 0 45px rgba(184,115,51,.08);
+  }
+  .perfume-card:hover::before{
+    border-color:rgba(224,155,94,.25);
+  }
+  .perfume-img-wrap{
+    height:380px;
+    overflow:hidden;
+    position:relative;
+    background:var(--black-soft);
+  }
+  .perfume-img-wrap img{
+    width:100%;height:100%;
+    object-fit:cover;
+    transition:transform .8s cubic-bezier(.23,1,.32,1);
+  }
+  .perfume-card:hover .perfume-img-wrap img{transform:scale(1.05);}
+  .perfume-info{
+    padding:2rem;
+    text-align:center;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    position:relative;
+  }
+  .perfume-info::before{
+    content:"";
+    position:absolute;
+    top:0;left:50%;
+    transform:translateX(-50%);
+    width:30px;height:1px;
+    background:var(--copper);
+    opacity:.4;
+  }
+  .perfume-name{
+    font-family:'Playfair Display',serif;
+    font-size:1.4rem;
+    color:var(--copper-light);
+    margin-bottom:.8rem;
+    font-weight:500;
+    letter-spacing:2px;
+  }
+  .perfume-desc{
+    font-size:1rem;
+    color:var(--cream-soft);
+    margin-bottom:1.5rem;
+    line-height:1.7;
+    font-weight:300;
+  }
+  .perfume-price{
+    font-size:1.35rem;
+    color:var(--cream);
+    font-weight:400;
+    letter-spacing:1px;
+    font-family:'Playfair Display',serif;
+  }
+  .perfume-actions{
+    margin-top:1.5rem;
+    display:flex;
+    gap:.8rem;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .btn-small{
+    padding:.6rem 1.8rem;
+    border:1px solid rgba(184,115,51,.45);
+    background:transparent;
+    color:var(--copper-light);
+    font-family:'Playfair Display',serif;
+    font-size:.7rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:var(--transition);
+  }
+  .btn-small:hover{
+    background:var(--copper);
+    color:var(--black);
+    border-color:var(--copper);
+  }
+
+  .admin-float{
+    position:fixed;
+    bottom:25px;right:25px;
+    width:45px;height:45px;
+    border-radius:50%;
+    background:rgba(184,115,51,.15);
+    border:1px solid rgba(184,115,51,.3);
+    color:var(--copper-light);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem;
+    cursor:pointer;
+    z-index:999;
+    transition:var(--transition);
+    backdrop-filter:blur(4px);
+  }
+  .admin-float:hover{
+    background:var(--copper);
+    color:var(--black);
+    transform:scale(1.1);
+  }
+
+  .modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.92);
+    backdrop-filter:blur(10px);
+    z-index:2000;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:1rem;
+  }
+  .modal-overlay.active{display:flex;}
+  .modal{
+    background:var(--charcoal);
+    border:1px solid rgba(184,115,51,.2);
+    width:100%;
+    max-width:540px;
+    max-height:90vh;
+    overflow-y:auto;
+    padding:2.5rem;
+    position:relative;
+    animation:modalIn .5s cubic-bezier(.23,1,.32,1);
+  }
+  @keyframes modalIn{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+  .modal-close{
+    position:absolute;
+    top:18px;right:22px;
+    font-size:1.8rem;
+    color:var(--cream-soft);
+    cursor:pointer;
+    transition:color .3s;
+    line-height:1;
+  }
+  .modal-close:hover{color:var(--copper-light);}
+  .modal h3{
+    font-family:'Playfair Display',serif;
+    color:var(--copper-light);
+    font-size:1.5rem;
+    margin-bottom:1.5rem;
+    text-align:center;
+    font-weight:500;
+    letter-spacing:2px;
+    text-transform:uppercase;
+  }
+  .form-group{margin-bottom:1.2rem;}
+  .form-group label{
+    display:block;
+    margin-bottom:.5rem;
+    font-size:.85rem;
+    color:var(--cream-soft);
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select{
+    width:100%;
+    padding:.8rem 1rem;
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(184,115,51,.2);
+    color:var(--cream);
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.05rem;
+    border-radius:0;
+    transition:border .3s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus{
+    outline:none;
+    border-color:var(--copper);
+  }
+  .form-group input[type="file"]{padding:.5rem;}
+  .btn-block{
+    width:100%;
+    padding:1rem;
+    border:1px solid var(--copper);
+    background:transparent;
+    color:var(--copper-light);
+    font-family:'Playfair Display',serif;
+    font-size:.8rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:var(--transition);
+    margin-top:.5rem;
+  }
+  .btn-block:hover{
+    background:var(--copper);
+    color:var(--black);
+  }
+  .admin-list{
+    display:flex;
+    flex-direction:column;
+    gap:1rem;
+    margin-top:1.5rem;
+  }
+  .admin-item{
+    display:flex;
+    align-items:center;
+    gap:1rem;
+    background:rgba(255,255,255,.02);
+    border:1px solid rgba(184,115,51,.1);
+    padding:.8rem 1rem;
+  }
+  .admin-item img{
+    width:50px;height:50px;
+    object-fit:cover;
+    border:1px solid rgba(184,115,51,.2);
+  }
+  .admin-item div{flex:1;}
+  .admin-item strong{
+    display:block;
+    color:var(--copper-light);
+    font-size:1rem;
+    font-family:'Playfair Display',serif;
+    font-weight:500;
+  }
+  .admin-item span{
+    color:var(--cream-soft);
+    font-size:.9rem;
+  }
+  .admin-item button{
+    background:transparent;
+    border:none;
+    color:var(--copper-light);
+    cursor:pointer;
+    font-size:.8rem;
+    font-family:'Playfair Display',serif;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    transition:opacity .2s;
+  }
+  .admin-item button:hover{opacity:.7;}
+  .admin-item button.danger{color:#c26b6b;}
+
+  .toast{
+    position:fixed;
+    bottom:30px;left:50%;
+    transform:translateX(-50%) translateY(100px);
+    background:var(--charcoal);
+    border:1px solid rgba(184,115,51,.3);
+    color:var(--copper-light);
+    padding:1rem 2rem;
+    font-family:'Playfair Display',serif;
+    font-size:.8rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    z-index:3000;
+    opacity:0;
+    transition:all .5s ease;
+    pointer-events:none;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+  footer{
+    text-align:center;
+    padding:3rem 1rem;
+    border-top:1px solid rgba(184,115,51,.08);
+    color:var(--cream-soft);
+    font-size:.9rem;
+    position:relative;
+    z-index:1;
+  }
+  footer .footer-logo{
+    font-family:'Playfair Display',serif;
+    color:var(--copper-light);
+    font-size:1.4rem;
+    margin-bottom:.6rem;
+    letter-spacing:3px;
+    text-transform:uppercase;
+  }
+
+  @media(max-width:768px){
+    .menu-toggle{display:flex;}
+    nav{
+      position:fixed;
+      top:0;right:-100%;
+      width:70%;
+      max-width:280px;
+      height:100vh;
+      background:rgba(5,3,2,.98);
+      backdrop-filter:blur(16px);
+      border-left:1px solid rgba(184,115,51,.15);
+      flex-direction:column;
+      align-items:flex-start;
+      justify-content:flex-start;
+      padding:5rem 2rem;
+      gap:1.5rem;
+      transition:right .5s cubic-bezier(.23,1,.32,1);
+      z-index:1050;
+    }
+    nav.active{right:0;}
+    nav a{margin-left:0;font-size:1rem;letter-spacing:2px;}
+    .perfumes-grid{grid-template-columns:1fr;gap:2rem;}
+    .section{padding:6rem 5% 4rem;}
+    .hero h1{letter-spacing:4px;}
+    .hero h2{font-size:clamp(1.5rem,6vw,2.2rem);}
+    .corner{width:90px;height:90px;}
+    .modal{padding:1.8rem;}
+    .admin-float{width:40px;height:40px;font-size:1rem;bottom:20px;right:20px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="pattern-bg"></div>
+
+<header id="header">
+  <div class="logo">Lorenzo <span>Maison de Parfum</span></div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <nav id="mainNav">
+    <a href="#inicio">Inicio</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#perfumes">Colección</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="hero-glow"></div>
+  <div class="particles" id="particles"></div>
+  <div class="hero-frame">
+    <div class="corner top-left">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+        <path d="M0 0 C30 5, 50 15, 60 40" stroke-opacity=".5"/>
+        <path d="M0 0 C5 30, 15 50, 40 60" stroke-opacity=".5"/>
+        <path d="M0 0 C20 4, 40 12, 48 32" stroke-opacity=".3" stroke-width=".5"/>
+        <path d="M0 0 C4 20, 12 40, 32 48" stroke-opacity=".3" stroke-width=".5"/>
+        <circle cx="18" cy="18" r="2" fill="var(--copper)" fill-opacity=".25" stroke="none"/>
+      </svg>
+    </div>
+    <div class="corner top-right"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><path d="M0 0 C30 5, 50 15, 60 40" stroke-opacity=".5"/><path d="M0 0 C5 30, 15 50, 40 60" stroke-opacity=".5"/><path d="M0 0 C20 4, 40 12, 48 32" stroke-opacity=".3" stroke-width=".5"/><path d="M0 0 C4 20, 12 40, 32 48" stroke-opacity=".3" stroke-width=".5"/><circle cx="18" cy="18" r="2" fill="var(--copper)" fill-opacity=".25" stroke="none"/></svg></div>
+    <div class="corner bottom-right"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><path d="M0 0 C30 5, 50 15, 60 40" stroke-opacity=".5"/><path d="M0 0 C5 30, 15 50, 40 60" stroke-opacity=".5"/><path d="M0 0 C20 4, 40 12, 48 32" stroke-opacity=".3" stroke-width=".5"/><path d="M0 0 C4 20, 12 40, 32 48" stroke-opacity=".3" stroke-width=".5"/><circle cx="18" cy="18" r="2" fill="var(--copper)" fill-opacity=".25" stroke="none"/></svg></div>
+    <div class="corner bottom-left"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><path d="M0 0 C30 5, 50 15, 60 40" stroke-opacity=".5"/><path d="M0 0 C5 30, 15 50, 40 60" stroke-opacity=".5"/><path d="M0 0 C20 4, 40 12, 48 32" stroke-opacity=".3" stroke-width=".5"/><path d="M0 0 C4 20, 12 40, 32 48" stroke-opacity=".3" stroke-width=".5"/><circle cx="18" cy="18" r="2" fill="var(--copper)" fill-opacity=".25" stroke="none"/></svg></div>
+  </div>
+  <div class="hero-content">
+    <h1>Lorenzo Condori</h1>
+    <h2>Essences of Arabia</h2>
+    <p>Fragancias que despiertan emociones. Una colección exclusiva donde la tradición oriental se encuentra con la sofisticación contemporánea.</p>
+    <a href="#perfumes" class="btn-main">Descubrir</a>
+  </div>
+</section>
+
+<section class="section" id="nosotros">
+  <h2 class="section-title">Nosotros</h2>
+  <p class="section-subtitle">El arte de perfeccionar lo extraordinario</p>
+  <div class="about-content">
+    <p>
+      Lorenzo Condori ha dedicado su vida a la búsqueda de las esencias más puras y misteriosas. Inspirado por los antiguos maestros perfumistas de Oriente, cada fragancia que lleva su nombre es una invitación a un viaje sensorial inolvidable.
+    </p>
+    <div class="wood-divider"></div>
+    <p>
+      Aquí no vendemos simples perfumes. Creamos recuerdos que perduran en la piel y en el alma.
+    </p>
+    <div class="about-signature">Lorenzo Condori</div>
+  </div>
+</section>
+
+<section class="section" id="perfumes">
+  <h2 class="section-title">Colección</h2>
+  <p class="section-subtitle">Selecciones excepcionales para quienes entienden el lujo</p>
+  <div class="perfumes-grid" id="perfumesGrid"></div>
+</section>
+
+<footer id="contacto">
+  <div class="footer-logo">Lorenzo Condori</div>
+  <p>Maison de Parfum &copy; 2024. Todos los derechos reservados.</p>
+  <p style="margin-top:.6rem;opacity:.6;font-size:.8rem;letter-spacing:1px;">contacto@lorenzocondori.com</p>
+</footer>
+
+<div class="admin-float" id="adminBtn" title="Admin">&#10022;</div>
+
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <span class="modal-close" data-close="loginModal">&times;</span>
+    <h3>Acceso Privado</h3>
+    <div class="form-group">
+      <label>Contraseña</label>
+      <input type="password" id="adminPass" placeholder="Ingrese contraseña">
+    </div>
+    <button class="btn-block" id="btnLogin">Ingresar</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="adminModal">
+  <div class="modal" style="max-width:620px;">
+    <span class="modal-close" data-close="adminModal">&times;</span>
+    <h3>Administración</h3>
+
+    <h4 style="color:var(--copper-light);font-family:'Playfair Display',serif;font-size:1rem;margin:1.5rem 0 .8rem;letter-spacing:1px;text-transform:uppercase;">Agregar / Editar</h4>
+    <input type="hidden" id="editId">
+    <div class="form-group">
+      <label>Nombre</label>
+      <input type="text" id="pName" placeholder="Ej: Oud Royal">
+    </div>
+    <div class="form-group">
+      <label>Descripción</label>
+      <textarea id="pDesc" rows="2" placeholder="Notas e inspiración..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>Precio USD</label>
+      <input type="number" id="pPrice" placeholder="Ej: 145">
+    </div>
+    <div class="form-group">
+      <label>Imagen</label>
+      <input type="file" id="pImage" accept="image/*">
+      <small style="color:var(--cream-soft);opacity:.6;display:block;margin-top:.3rem;">Se almacena localmente en este navegador.</small>
+    </div>
+    <div id="previewWrap" style="text-align:center;margin-bottom:1rem;display:none;">
+      <img id="previewImg" style="max-height:160px;border:1px solid rgba(184,115,51,.2);">
+    </div>
+    <button class="btn-block" id="btnSave">Guardar Perfume</button>
+
+    <h4 style="color:var(--copper-light);font-family:'Playfair Display',serif;font-size:1rem;margin:2rem 0 .8rem;letter-spacing:1px;text-transform:uppercase;">Catálogo</h4>
+    <div class="admin-list" id="adminList"></div>
+  </div>
+</div>
+
+<!-- Modal Detalle Perfume -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal" style="max-width:480px;">
+    <span class="modal-close" data-close="detailModal">&times;</span>
+    <div style="text-align:center;margin-bottom:1.5rem;">
+      <img id="detailImg" src="" alt="" style="max-height:280px;max-width:100%;border:1px solid rgba(184,115,51,.2);">
+    </div>
+    <h3 id="detailName" style="font-family:'Playfair Display',serif;color:var(--copper-light);font-size:1.6rem;text-align:center;margin-bottom:.3rem;letter-spacing:2px;text-transform:uppercase;"></h3>
+    <div id="detailPrice" style="text-align:center;color:var(--cream-soft);font-size:1.1rem;margin-bottom:1.2rem;font-family:'Playfair Display',serif;"></div>
+    <p id="detailDesc" style="color:var(--cream-soft);font-size:1.05rem;line-height:1.8;text-align:center;font-weight:300;"></p>
+    <div style="text-align:center;margin-top:1.8rem;">
+      <button class="btn-small" id="detailBuy" onclick="buyNow('')">Solicitar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Mensaje</div>
+
+<script>
+  const ADMIN_PASS_KEY='lc_admin_pass_v3';
+  const PRODUCTS_KEY='lc_products_v3';
+  const DEFAULT_PASS='Arabia0020';
+  let products=[];
+
+  // Forzar contraseña correcta
+  localStorage.setItem(ADMIN_PASS_KEY,DEFAULT_PASS);
+
+  const defaultProducts=[
+    {
+      id:'p1',
+      name:'Oud Imperial',
+      desc:'Madera de oud, ámbar puro y especias de Oriente. Una fragancia de poder y distinción.',
+      price:165,
+      image:'https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?q=80&w=800&auto=format&fit=crop'
+    },
+    {
+      id:'p2',
+      name:'Rose of Damascus',
+      desc:'Rosa de Damasco, azafrán y almizcle blanco. Elegancia floral en su máxima expresión.',
+      price:145,
+      image:'https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=800&auto=format&fit=crop'
+    },
+    {
+      id:'p3',
+      name:'Desert Night',
+      desc:'Bergamota, incienso de Somalia y vainilla negra. El misterio de las noches árabes.',
+      price:135,
+      image:'https://images.unsplash.com/photo-1519669011783-4eaa95fa1b7d?q=80&w=800&auto=format&fit=crop'
+    },
+    {
+      id:'p4',
+      name:'Sultan Gold',
+      desc:'Cuero italiano, pachulí y resinas doradas. Para quienes dejan huella.',
+      price:185,
+      image:'https://images.unsplash.com/photo-1587017539504-67cfbddac569?q=80&w=800&auto=format&fit=crop'
+    }
+  ];
+
+  function loadProducts(){
+    const saved=localStorage.getItem(PRODUCTS_KEY);
+    if(saved){try{products=JSON.parse(saved);}catch(e){products=[];}}
+    if(products.length===0){
+      products=JSON.parse(JSON.stringify(defaultProducts));
+      saveProducts();
+    }
+  }
+  function saveProducts(){
+    localStorage.setItem(PRODUCTS_KEY,JSON.stringify(products));
+  }
+
+  function renderCatalog(){
+    const grid=document.getElementById('perfumesGrid');
+    grid.innerHTML='';
+    products.forEach(p=>{
+      const card=document.createElement('div');
+      card.className='perfume-card';
+      card.innerHTML=`
+        <div class="perfume-img-wrap" onclick="openDetail('${p.id}')" style="cursor:pointer;">
+          <img src="${p.image}" alt="${escapeHtml(p.name)}">
+        </div>
+        <div class="perfume-info">
+          <div>
+            <div class="perfume-name">${escapeHtml(p.name)}</div>
+            <div class="perfume-desc">${escapeHtml(p.desc)}</div>
+          </div>
+          <div>
+            <div class="perfume-price">$${p.price} USD</div>
+            <div class="perfume-actions">
+              <button class="btn-small" onclick="openDetail('${p.id}')">Ver más</button>
+              <button class="btn-small" onclick="buyNow('${p.id}')">Solicitar</button>
+            </div>
+          </div>
+        </div>`;
+      grid.appendChild(card);
+    });
+  }
+
+  function renderAdminList(){
+    const list=document.getElementById('adminList');
+    list.innerHTML='';
+    if(products.length===0){
+      list.innerHTML='<div style="text-align:center;color:var(--cream-soft);font-style:italic;padding:1rem;">El catálogo está vacío.</div>';
+      return;
+    }
+    products.forEach(p=>{
+      const item=document.createElement('div');
+      item.className='admin-item';
+      item.innerHTML=`
+        <img src="${p.image}" alt="">
+        <div>
+          <strong>${escapeHtml(p.name)}</strong>
+          <span>$${p.price} USD</span>
+        </div>
+        <button onclick="editProduct('${p.id}')">Editar</button>
+        <button class="danger" onclick="deleteProduct('${p.id}')">Eliminar</button>`;
+      list.appendChild(item);
+    });
+  }
+
+  function escapeHtml(t){
+    if(!t)return'';
+    return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+  }
+  function showToast(msg){
+    const t=document.getElementById('toast');
+    t.textContent=msg;
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),3000);
+  }
+  function openModal(id){document.getElementById(id).classList.add('active');}
+  function closeModal(id){document.getElementById(id).classList.remove('active');}
+
+  document.querySelectorAll('.modal-close').forEach(b=>{
+    b.addEventListener('click',()=>closeModal(b.dataset.close));
+  });
+  document.querySelectorAll('.modal-overlay').forEach(o=>{
+    o.addEventListener('click',e=>{if(e.target===o)closeModal(o.id);});
+  });
+
+  document.getElementById('adminBtn').addEventListener('click',()=>{
+    openModal('loginModal');
+    document.getElementById('adminPass').value='';
+    setTimeout(()=>document.getElementById('adminPass').focus(),100);
+  });
+  document.getElementById('btnLogin').addEventListener('click',()=>{
+    const input=document.getElementById('adminPass').value.trim();
+    const stored=localStorage.getItem(ADMIN_PASS_KEY);
+    if(input===stored){
+      closeModal('loginModal');
+      openModal('adminModal');
+      renderAdminList();
+      resetForm();
+    }else{
+      showToast('Contraseña incorrecta');
+    }
+  });
+
+  // Menú hamburguesa
+  const menuToggle=document.getElementById('menuToggle');
+  const mainNav=document.getElementById('mainNav');
+  menuToggle.addEventListener('click',()=>{
+    menuToggle.classList.toggle('active');
+    mainNav.classList.toggle('active');
+  });
+  mainNav.querySelectorAll('a').forEach(link=>{
+    link.addEventListener('click',()=>{
+      menuToggle.classList.remove('active');
+      mainNav.classList.remove('active');
+    });
+  });
+
+  window.openDetail=function(id){
+    const p=products.find(x=>x.id===id);
+    if(!p)return;
+    document.getElementById('detailImg').src=p.image;
+    document.getElementById('detailName').textContent=p.name;
+    document.getElementById('detailPrice').textContent=`$${p.price} USD`;
+    document.getElementById('detailDesc').textContent=p.desc;
+    document.getElementById('detailBuy').setAttribute('onclick',`buyNow('${p.id}');closeModal('detailModal');`);
+    openModal('detailModal');
+  };
+
+  window.buyNow=function(id){
+    const p=products.find(x=>x.id===id);
+    if(p)showToast(`Has seleccionado ${p.name}`);
+  };
+
+  let currentImageBase64='';
+  const pImageInput=document.getElementById('pImage');
+  const previewWrap=document.getElementById('previewWrap');
+  const previewImg=document.getElementById('previewImg');
+
+  pImageInput.addEventListener('change',()=>{
+    const file=pImageInput.files[0];
+    if(!file){currentImageBase64='';previewWrap.style.display='none';return;}
+    const reader=new FileReader();
+    reader.onload=e=>{
+      currentImageBase64=e.target.result;
+      previewImg.src=currentImageBase64;
+      previewWrap.style.display='block';
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById('btnSave').addEventListener('click',()=>{
+    const name=document.getElementById('pName').value.trim();
+    const desc=document.getElementById('pDesc').value.trim();
+    const price=parseFloat(document.getElementById('pPrice').value);
+    const editId=document.getElementById('editId').value;
+
+    if(!name||isNaN(price)||price<=0){
+      showToast('Complete nombre y precio válido');return;
+    }
+
+    if(editId){
+      const idx=products.findIndex(p=>p.id===editId);
+      if(idx>-1){
+        products[idx].name=name;
+        products[idx].desc=desc;
+        products[idx].price=price;
+        if(currentImageBase64)products[idx].image=currentImageBase64;
+        showToast('Perfume actualizado');
+      }
+    }else{
+      if(!currentImageBase64){
+        showToast('Seleccione una imagen');return;
+      }
+      products.push({id:'p'+Date.now(),name,desc,price,image:currentImageBase64});
+      showToast('Perfume agregado');
+    }
+    saveProducts();
+    renderCatalog();
+    renderAdminList();
+    resetForm();
+  });
+
+  window.editProduct=function(id){
+    const p=products.find(x=>x.id===id);
+    if(!p)return;
+    document.getElementById('editId').value=p.id;
+    document.getElementById('pName').value=p.name;
+    document.getElementById('pDesc').value=p.desc;
+    document.getElementById('pPrice').value=p.price;
+    currentImageBase64='';
+    pImageInput.value='';
+    previewImg.src=p.image;
+    previewWrap.style.display='block';
+  };
+
+  window.deleteProduct=function(id){
+    if(!confirm('¿Eliminar este perfume permanentemente?'))return;
+    products=products.filter(p=>p.id!==id);
+    saveProducts();
+    renderCatalog();
+    renderAdminList();
+    showToast('Perfume eliminado');
+  };
+
+  function resetForm(){
+    document.getElementById('editId').value='';
+    document.getElementById('pName').value='';
+    document.getElementById('pDesc').value='';
+    document.getElementById('pPrice').value='';
+    document.getElementById('pImage').value='';
+    currentImageBase64='';
+    previewWrap.style.display='none';
+    previewImg.src='';
+  }
+
+  window.addEventListener('scroll',()=>{
+    const h=document.getElementById('header');
+    if(window.scrollY>50)h.classList.add('scrolled');else h.classList.remove('scrolled');
+  });
+
+  // Partículas doradas/cobre
+  const particlesContainer=document.getElementById('particles');
+  for(let i=0;i<30;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.style.left=Math.random()*100+'%';
+    p.style.animationDuration=(8+Math.random()*10)+'s';
+    p.style.animationDelay=(Math.random()*10)+'s';
+    p.style.width=(1+Math.random()*2)+'px';
+    p.style.height=p.style.width;
+    particlesContainer.appendChild(p);
+  }
+
+  loadProducts();
+  renderCatalog();
+</script>
+</body>
+</html>
